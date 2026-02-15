@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.2.11415.280 d18.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Medical", "Medical\Medical.csproj", "{A27F90D1-06E8-4128-B6E6-A53B8C6CA413}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Medical.Domain", "Medical.Domain\Medical.Domain.csproj", "{0949D1CF-7D53-4277-A9D2-EB2176B2DC71}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Medical.Application", "Medical.Application\Medical.Application.csproj", "{3F192D0C-17B9-469D-B6B0-86AEFDAD6525}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Medical.Infrastructure", "Medical.Infrastructure\Medical.Infrastructure.csproj", "{F4C47200-D037-43C0-A0BA-B90820CA4065}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A27F90D1-06E8-4128-B6E6-A53B8C6CA413}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A27F90D1-06E8-4128-B6E6-A53B8C6CA413}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A27F90D1-06E8-4128-B6E6-A53B8C6CA413}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A27F90D1-06E8-4128-B6E6-A53B8C6CA413}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0949D1CF-7D53-4277-A9D2-EB2176B2DC71}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0949D1CF-7D53-4277-A9D2-EB2176B2DC71}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0949D1CF-7D53-4277-A9D2-EB2176B2DC71}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0949D1CF-7D53-4277-A9D2-EB2176B2DC71}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F192D0C-17B9-469D-B6B0-86AEFDAD6525}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F192D0C-17B9-469D-B6B0-86AEFDAD6525}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F192D0C-17B9-469D-B6B0-86AEFDAD6525}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F192D0C-17B9-469D-B6B0-86AEFDAD6525}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4C47200-D037-43C0-A0BA-B90820CA4065}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4C47200-D037-43C0-A0BA-B90820CA4065}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4C47200-D037-43C0-A0BA-B90820CA4065}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4C47200-D037-43C0-A0BA-B90820CA4065}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0B4C2325-AD16-4F3C-87E5-04E1014791A6}
+	EndGlobalSection
+EndGlobal
