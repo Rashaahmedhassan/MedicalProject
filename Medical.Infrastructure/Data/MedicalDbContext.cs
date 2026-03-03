@@ -488,9 +488,9 @@ public partial class MedicalDbContext : IdentityDbContext<ApplicationUser>
                 .HasConstraintName("FK__UserProfi__Prefe__01142BA1");
 
           
-          entity.HasOne(up => up.applicationUser)
-        .WithOne(u => u.userProfile)
-        .HasForeignKey<UserProfile>(up => up.UserId)
+          entity.HasOne(up => up.ApplicationUser)
+        .WithOne(u => u.UserProfile)
+        .HasForeignKey<UserProfile>(up => up.ApplicationUserId)
              .HasConstraintName("FK_UserProfiles_User");
 
             modelBuilder.Entity<PageType>().HasData(

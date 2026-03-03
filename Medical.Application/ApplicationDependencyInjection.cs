@@ -1,17 +1,14 @@
 ﻿using Medical.Application.Interfaces;
 using Medical.Application.Services;
-﻿﻿using AutoMapper;
-﻿using System.Reflection;
-using AutoMapper;
-using Medical.Application.Interfaces;
-using Medical.Application.Interfaces.IAccountServices;
-using Medical.Application.Interfaces.IBookingServices;
-using Medical.Application.Interfaces.IDoctorServices;
-using Medical.Application.Services;
 using Medical.Application.Services.AccountServices;
 using Medical.Application.Services.BookingServices;
 using Medical.Application.Services.DoctorServices;
+using Medical.Application.Services.Chat;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
+using Medical.Application.Interfaces.IAccountServices;
+using Medical.Application.Interfaces.IBookingServices;
+using Medical.Application.Interfaces.IDoctorServices;
 
 namespace Medical.Application
 {

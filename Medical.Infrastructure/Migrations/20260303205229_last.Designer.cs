@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Medical.Infrastructure.Migrations
 {
     [DbContext(typeof(MedicalDbContext))]
-    [Migration("20260202204109_otpcod")]
-    partial class otpcod
+    [Migration("20260303205229_last")]
+    partial class last
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1004,6 +1004,11 @@ namespace Medical.Infrastructure.Migrations
                     b.Property<bool>("AllowDataSharing")
                         .HasColumnType("bit");
 
+                    b.Property<string>("ApplicationUserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("Bio")
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
@@ -1022,7 +1027,8 @@ namespace Medical.Infrastructure.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<bool?>("EmailNotificationsEnabled")
                         .ValueGeneratedOnAdd()
@@ -1081,7 +1087,8 @@ namespace Medical.Infrastructure.Migrations
 
                     b.Property<string>("Phone")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<int?>("PreferredLanguageId")
                         .HasColumnType("int");
@@ -1113,18 +1120,13 @@ namespace Medical.Infrastructure.Migrations
                         .HasColumnType("nvarchar(450)")
                         .HasDefaultValue("");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasMaxLength(450)
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("Id")
                         .HasName("PK__UserProf__3214EC079C15F002");
 
-                    b.HasIndex("PreferredLanguageId");
-
-                    b.HasIndex("UserId")
+                    b.HasIndex("ApplicationUserId")
                         .IsUnique();
+
+                    b.HasIndex("PreferredLanguageId");
 
                     b.ToTable("UserProfiles");
                 });
@@ -1536,22 +1538,22 @@ namespace Medical.Infrastructure.Migrations
 
             modelBuilder.Entity("Medical.Domain.Entities.UserProfile", b =>
                 {
+                    b.HasOne("Medical.Domain.Identity.ApplicationUser", "ApplicationUser")
+                        .WithOne("UserProfile")
+                        .HasForeignKey("Medical.Domain.Entities.UserProfile", "ApplicationUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_UserProfiles_User");
+
                     b.HasOne("Medical.Domain.Entities.Language", "PreferredLanguage")
                         .WithMany("UserProfiles")
                         .HasForeignKey("PreferredLanguageId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .HasConstraintName("FK__UserProfi__Prefe__01142BA1");
 
-                    b.HasOne("Medical.Domain.Identity.ApplicationUser", "applicationUser")
-                        .WithOne("userProfile")
-                        .HasForeignKey("Medical.Domain.Entities.UserProfile", "UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_UserProfiles_User");
+                    b.Navigation("ApplicationUser");
 
                     b.Navigation("PreferredLanguage");
-
-                    b.Navigation("applicationUser");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1662,7 +1664,7 @@ namespace Medical.Infrastructure.Migrations
 
             modelBuilder.Entity("Medical.Domain.Identity.ApplicationUser", b =>
                 {
-                    b.Navigation("userProfile");
+                    b.Navigation("UserProfile");
                 });
 #pragma warning restore 612, 618
         }

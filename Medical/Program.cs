@@ -13,6 +13,7 @@ using System.Text;
 using Medical.Domain.IRepositories;
 using Medical.Infrastructure.Generic;
 
+using Medical.Application.Services.Chat;
 using Medical.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);

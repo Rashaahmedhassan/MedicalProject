@@ -10,8 +10,8 @@ namespace Medical.Domain.Entities
     {
         public int Id { get; set; }
 
-        public string UserId { get; set; } = null!;
-        public virtual ApplicationUser applicationUser { get; set; }= null!;
+        public string ApplicationUserId { get; set; } = null!;
+        public virtual ApplicationUser ApplicationUser { get; set; }= null!;
 
         public string Phone { get; set; } = null!;
         public string Email { get; set; } = null!;
@@ -23,8 +23,7 @@ namespace Medical.Domain.Entities
         public DateOnly? DateOfBirth { get; set; }
 
         public byte? Gender { get; set; }
-        public string? Email { get; set; }
-        public string? Phone { get; set; }
+    
 
         public string? EmergencyContactName { get; set; }
 
